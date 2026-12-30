@@ -76,6 +76,7 @@ export const footerColumns = [
   {
     heading: "Registry",
     links: [
+      { label: "Community blueprints", href: "/registry" },
       { label: "Index", href: "/registry/v1/index.json" },
       { label: "Authoring blueprints", href: "/docs/authoring-blueprints" },
       { label: "Plugin API", href: "/docs/plugin-api" },

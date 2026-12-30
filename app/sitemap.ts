@@ -24,6 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 1,
     },
+    {
+      url: `${site.url}/registry`,
+      lastModified,
+      changeFrequency: "daily" as const,
+      priority: 0.7,
+    },
     ...docs,
   ];
 }
