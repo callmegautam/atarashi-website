@@ -20,7 +20,7 @@ Usage
   atarashi status                           Drift since generation, and pending updates
   atarashi list [blueprints|presets]        Browse what's available
   atarashi info <blueprint>                 Details for one blueprint
-  atarashi preset <save|list|delete>        Save/list/delete personal presets
+  atarashi preset <save|list|delete|publish> Manage and share personal presets
   atarashi config <get|set|unset|list|path> User-level settings
   atarashi registry <subcommand>            update|list|pin|unpin|verify|clear|add|sources
   atarashi doctor [--fix]                   Diagnose environment + a project
@@ -43,7 +43,7 @@ Selection
   -p, --preset <id>              Start from a preset
   -a, --add <ids...>             Add blueprints (repeatable, comma-separated ok)
   -r, --remove <ids...>          Remove blueprints inherited from the preset
-      --from <file>              Generate from an atarashi.json
+      --from <file|url>          Generate from an atarashi.json (https or github:owner/repo)
 
 Shorthands (sugar over --add)
       --runtime <node>
@@ -91,7 +91,6 @@ Usage: atarashi add <blueprint...> [options]
 
   --set <key=value...>       Answer a prompt by name
   -y, --yes                  Never prompt for confirmation
-  --force                    Overwrite files edited since generation too
   --dry-run                  Show the diff; write nothing
   --json                     Machine-readable output
   --offline                  Use cached registry only

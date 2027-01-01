@@ -1,9 +1,45 @@
 {
   "$schema": "https://unpkg.com/@atarashi/schema/schemas/registry-index.schema.json",
   "indexVersion": 1,
-  "version": "1.0.0",
-  "updatedAt": "2026-09-11T01:35:12.358Z",
+  "version": "1.1.0",
+  "updatedAt": "2026-12-31T03:34:52.786Z",
   "entries": [
+    {
+      "id": "auth/better-auth",
+      "kind": "blueprint",
+      "name": "Better Auth",
+      "version": "1.0.0",
+      "description": "Email and password plus GitHub and Google OAuth, served at /api/auth.",
+      "category": "auth",
+      "tags": [
+        "auth",
+        "better-auth",
+        "oauth",
+        "security"
+      ],
+      "provides": [
+        "auth",
+        "auth:better-auth"
+      ],
+      "requires": [
+        "http",
+        "database",
+        "config:env",
+        "language:typescript"
+      ],
+      "conflicts": [
+        "auth"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/auth-better-auth-1.0.0.tgz",
+      "integrity": "sha256-a4XVaGldMCYW0BCGc6OGsYuuXC28QXTj8mTFO60frYk=",
+      "bundled": true
+    },
     {
       "id": "auth/jwt",
       "kind": "blueprint",
@@ -69,7 +105,40 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/auth-session-1.0.0.tgz",
-      "integrity": "sha256-zoVKdYJbKndhyhuLmeUE2SQs3aCviXxCIF5z/oGuOCg=",
+      "integrity": "sha256-l+NfognIaeksuaHrxbV7WFSCRgZwsHT4hxUQFjo1h8g=",
+      "bundled": true
+    },
+    {
+      "id": "cache/redis",
+      "kind": "blueprint",
+      "name": "Redis",
+      "version": "1.0.0",
+      "description": "Redis client with a cache helper, a Compose service, and the session store when session auth is used.",
+      "category": "cache",
+      "tags": [
+        "redis",
+        "cache",
+        "session"
+      ],
+      "provides": [
+        "cache",
+        "cache:redis"
+      ],
+      "requires": [
+        "config:env",
+        "language:typescript"
+      ],
+      "conflicts": [
+        "cache"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/cache-redis-1.0.0.tgz",
+      "integrity": "sha256-jZFtu5p9g7ObuiNStQ+Dj3OAOewCLu5uPt7mVU0vxFw=",
       "bundled": true
     },
     {
@@ -101,7 +170,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/ci-github-1.0.0.tgz",
-      "integrity": "sha256-T1spLSJD+v+UnfO/3h3LoGJcvrzJe59fhYAlBzAqMLg=",
+      "integrity": "sha256-93/0l38pwK5VTEqP6I+lGz381zgrs4vxbPXc1RISn6M=",
       "bundled": true
     },
     {
@@ -195,7 +264,46 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/core-node-ts-1.0.0.tgz",
-      "integrity": "sha256-QsBi+BONz4fzSq1hyAOzXLEV471V3Qw7TgW3pl5VpOA=",
+      "integrity": "sha256-YBW/yjdV8vtFIIU2mGLPoGb4VPEzc9mhrLyS61nb/HQ=",
+      "bundled": true
+    },
+    {
+      "id": "db/d1",
+      "kind": "blueprint",
+      "name": "Cloudflare D1",
+      "version": "1.0.0",
+      "description": "D1, the SQLite database built into Cloudflare Workers.",
+      "category": "database",
+      "tags": [
+        "d1",
+        "sqlite",
+        "cloudflare",
+        "database"
+      ],
+      "provides": [
+        "database",
+        "database:sql",
+        "database:d1"
+      ],
+      "requires": [
+        "deploy:cloudflare"
+      ],
+      "conflicts": [
+        "database",
+        "orm:prisma",
+        "orm:kysely",
+        "orm:typeorm",
+        "auth:better-auth",
+        "test:integration"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/db-d1-1.0.0.tgz",
+      "integrity": "sha256-ROzUV7McNaOSoAQdLkUX8rwPfc9jX3jJpDzS5HjL6AQ=",
       "bundled": true
     },
     {
@@ -230,7 +338,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/db-mongodb-1.0.0.tgz",
-      "integrity": "sha256-bZwRjlCHDC2TwNIiae+SQqsPmIGdKdzmtKICErbz5WI=",
+      "integrity": "sha256-Zf7TFziJCEUnl3q5qmLSE4gIIURUqYOPZwD//KwjfIk=",
       "bundled": true
     },
     {
@@ -265,7 +373,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/db-mysql-1.0.0.tgz",
-      "integrity": "sha256-wJKHpPhntOJ682s1AOklDwE61pa3sjRal/i3T1qpAws=",
+      "integrity": "sha256-M/nuDt2RM4Yxev7UZNRyF0A2uB5MJk16FlOYpC4Okks=",
       "bundled": true
     },
     {
@@ -300,7 +408,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/db-postgres-1.0.0.tgz",
-      "integrity": "sha256-cNPm6NN0XPCWrsetj0r+jqsKZZvAEYNOp9qob9Bf4Dw=",
+      "integrity": "sha256-7MD/kVVLBBX0Ik6nK1awMMYvofWx2uqab0PqFwLsxyc=",
       "bundled": true
     },
     {
@@ -335,7 +443,149 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/db-sqlite-1.0.0.tgz",
-      "integrity": "sha256-Q+cTK77mk8S6FHo682ygcRyYgxFO+HxZlcuu+OO82O0=",
+      "integrity": "sha256-icp/vffWBAwjGtYblwwDLQpZud3Fy5YmRQvULPxoVsE=",
+      "bundled": true
+    },
+    {
+      "id": "deploy/cloudflare",
+      "kind": "blueprint",
+      "name": "Cloudflare Workers",
+      "version": "1.0.0",
+      "description": "Runs the Hono app as a Worker, with Wrangler for local development and deploys.",
+      "category": "deploy",
+      "tags": [
+        "cloudflare",
+        "workers",
+        "edge",
+        "hono"
+      ],
+      "provides": [
+        "deploy",
+        "deploy:cloudflare",
+        "server-runtime"
+      ],
+      "requires": [
+        "http:hono",
+        "config:env",
+        "language:typescript"
+      ],
+      "conflicts": [
+        "deploy",
+        "database:postgres",
+        "database:mysql",
+        "database:sqlite",
+        "database:mongodb",
+        "cache",
+        "queue",
+        "tracing",
+        "error-tracking",
+        "logging:pino",
+        "infra:docker"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=22"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/deploy-cloudflare-1.0.0.tgz",
+      "integrity": "sha256-agXxH3i6AUcT9V5dUKNOZdNJ20PHd+hOCeoHsRef5pg=",
+      "bundled": true
+    },
+    {
+      "id": "deploy/fly",
+      "kind": "blueprint",
+      "name": "Fly.io",
+      "version": "1.0.0",
+      "description": "fly.toml with a health check, deploying the project Dockerfile.",
+      "category": "deploy",
+      "tags": [
+        "fly",
+        "deploy",
+        "docker"
+      ],
+      "provides": [
+        "deploy",
+        "deploy:fly"
+      ],
+      "requires": [
+        "http",
+        "infra:docker"
+      ],
+      "conflicts": [
+        "deploy"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/deploy-fly-1.0.0.tgz",
+      "integrity": "sha256-Bw/bXR47PUdfEg4F111xsxGnb4LwnzJUePU/tKSyJdg=",
+      "bundled": true
+    },
+    {
+      "id": "deploy/railway",
+      "kind": "blueprint",
+      "name": "Railway",
+      "version": "1.0.0",
+      "description": "railway.json with the build, start command and health check.",
+      "category": "deploy",
+      "tags": [
+        "railway",
+        "deploy"
+      ],
+      "provides": [
+        "deploy",
+        "deploy:railway"
+      ],
+      "requires": [
+        "http"
+      ],
+      "conflicts": [
+        "deploy"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/deploy-railway-1.0.0.tgz",
+      "integrity": "sha256-nOxYCMyC3hFlxaKTQhY06zeCr2oNupMO/nKWsB53z8A=",
+      "bundled": true
+    },
+    {
+      "id": "docs/openapi",
+      "kind": "blueprint",
+      "name": "OpenAPI docs",
+      "version": "1.0.0",
+      "description": "OpenAPI document generated from your Zod schemas, served with Swagger UI.",
+      "category": "docs",
+      "tags": [
+        "openapi",
+        "swagger",
+        "docs",
+        "zod"
+      ],
+      "provides": [
+        "docs:openapi"
+      ],
+      "requires": [
+        "http",
+        "validation:zod",
+        "language:typescript"
+      ],
+      "conflicts": [],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/docs-openapi-1.0.0.tgz",
+      "integrity": "sha256-GPRq6/7Q7/FolTGK9Kthym3ntERAc/2J/MfsrZL2rkw=",
       "bundled": true
     },
     {
@@ -369,7 +619,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/http-express-1.0.0.tgz",
-      "integrity": "sha256-9owlKZhdaeJ0yyn13FJ5mu2780XxU3n8aJwGzlZ6vfo=",
+      "integrity": "sha256-D6xzpspeb2bGrs/p8k+Ih/VJi49JTstpQCRufyf6VHc=",
       "bundled": true
     },
     {
@@ -437,7 +687,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/http-hono-1.0.0.tgz",
-      "integrity": "sha256-dDeVY4AJzXkw2LMxI5vsK3/fvOKCbYC9wT+0lXaJpDA=",
+      "integrity": "sha256-Cw0dQv0gOHYhX4MF9uUfQypemGBGQUBvGe7Q/sGOTAk=",
       "bundled": true
     },
     {
@@ -466,7 +716,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/infra-docker-1.0.0.tgz",
-      "integrity": "sha256-JmQY92DLnu9q2Youek93uvy0hVO9lXMsBitvJokAEQw=",
+      "integrity": "sha256-gEAmDUlf2ygDd8mvtW9Th30WOiBZGlPQj+GQtHZcg5U=",
       "bundled": true
     },
     {
@@ -564,7 +814,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/lint-eslint-prettier-1.0.0.tgz",
-      "integrity": "sha256-iBL6OwjG2QEHNGdOCegKTMx4Ykttv978V7kKn2LGR2g=",
+      "integrity": "sha256-8LUZ1f+tuq8BhL4Obdu7szvPLBgCxiJLWtO2NiYs1r0=",
       "bundled": true
     },
     {
@@ -677,6 +927,37 @@
       "bundled": true
     },
     {
+      "id": "meta/workspace",
+      "kind": "blueprint",
+      "name": "Workspace with shared types",
+      "version": "1.0.0",
+      "description": "Links the API, web app and a shared types package into one package manager workspace.",
+      "category": "meta",
+      "tags": [
+        "workspace",
+        "monorepo",
+        "types"
+      ],
+      "provides": [
+        "workspace"
+      ],
+      "requires": [
+        "http",
+        "ui",
+        "language:typescript"
+      ],
+      "conflicts": [],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/meta-workspace-1.0.0.tgz",
+      "integrity": "sha256-0rwBj9ug8M4D2gkEhnTYmcCRGJ0Xy6jPx96NwQnC4eE=",
+      "bundled": true
+    },
+    {
       "id": "mw/cors",
       "kind": "blueprint",
       "name": "CORS",
@@ -734,7 +1015,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/mw-error-handler-1.0.0.tgz",
-      "integrity": "sha256-TS3w3U0QS2n0SX8Nw/AYDkGoD04T92ILjk7R+IL6D70=",
+      "integrity": "sha256-VG9CxbDjH6/zsGCA03Jjm69cleTza87LkIghUCeYfA4=",
       "bundled": true
     },
     {
@@ -794,7 +1075,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/mw-rate-limit-1.0.0.tgz",
-      "integrity": "sha256-t4jZxxoElZjoV8UUzncT3D+8ty8My7iHVykGyvJOuLw=",
+      "integrity": "sha256-nWuUvjnvJ1zrJ9Hwx9ZJUwvIekIuDMxUIJVOsPrjZ6o=",
       "bundled": true
     },
     {
@@ -832,6 +1113,36 @@
       "bundled": true
     },
     {
+      "id": "obs/opentelemetry",
+      "kind": "blueprint",
+      "name": "OpenTelemetry",
+      "version": "1.0.0",
+      "description": "Traces exported over OTLP, loaded before the app so libraries are instrumented.",
+      "category": "observability",
+      "tags": [
+        "opentelemetry",
+        "tracing",
+        "otlp"
+      ],
+      "provides": [
+        "tracing"
+      ],
+      "requires": [
+        "config:env",
+        "language:typescript"
+      ],
+      "conflicts": [],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/obs-opentelemetry-1.0.0.tgz",
+      "integrity": "sha256-IpQzyqFF/B4Dzb20+UpeedCOgWRNKde3jgzG0N42un8=",
+      "bundled": true
+    },
+    {
       "id": "obs/pino",
       "kind": "blueprint",
       "name": "Pino structured logging",
@@ -866,6 +1177,36 @@
       "bundled": true
     },
     {
+      "id": "obs/sentry",
+      "kind": "blueprint",
+      "name": "Sentry",
+      "version": "1.0.0",
+      "description": "Sentry error reporting, initialised before the app is loaded.",
+      "category": "observability",
+      "tags": [
+        "sentry",
+        "errors",
+        "monitoring"
+      ],
+      "provides": [
+        "error-tracking"
+      ],
+      "requires": [
+        "config:env",
+        "language:typescript"
+      ],
+      "conflicts": [],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/obs-sentry-1.0.0.tgz",
+      "integrity": "sha256-ujZ20zQB8RRPnpcsPxCACex9iJHFW3v1ud6tg4JXjU4=",
+      "bundled": true
+    },
+    {
       "id": "orm/drizzle",
       "kind": "blueprint",
       "name": "Drizzle ORM",
@@ -896,7 +1237,41 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/orm-drizzle-1.0.0.tgz",
-      "integrity": "sha256-LRubhUIPI+bxMjypvBEXpzyXsDaLhWLvyOq3GwmaPP4=",
+      "integrity": "sha256-yKclgLhj0Ptp3qZp/gWrrEdFjTst1MsTcJSlfQz1cwU=",
+      "bundled": true
+    },
+    {
+      "id": "orm/kysely",
+      "kind": "blueprint",
+      "name": "Kysely",
+      "version": "1.0.0",
+      "description": "Type-safe SQL query builder with migrations and a seed script.",
+      "category": "orm",
+      "tags": [
+        "kysely",
+        "sql",
+        "query-builder"
+      ],
+      "provides": [
+        "orm",
+        "orm:kysely"
+      ],
+      "requires": [
+        "database:sql",
+        "config:env",
+        "language:typescript"
+      ],
+      "conflicts": [
+        "orm"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/orm-kysely-1.0.0.tgz",
+      "integrity": "sha256-kL4EaoPA5WYV5VEqV73psfeibKEGAQkLwtKLPITjgqM=",
       "bundled": true
     },
     {
@@ -928,7 +1303,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/orm-mongoose-1.0.0.tgz",
-      "integrity": "sha256-XsFMZEiyiIA2tEByvcgPqyCuASH/QHGkugieyed3Usg=",
+      "integrity": "sha256-8zBsfVpYsxRfcPE50AZG1Z0+hrtkGjhJn39OoO2souY=",
       "bundled": true
     },
     {
@@ -962,7 +1337,41 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/orm-prisma-1.0.0.tgz",
-      "integrity": "sha256-BwUsUs9dp0BE/A0k1wCP6aBIdu2fHn6P42IGC2Mwq8Q=",
+      "integrity": "sha256-e6FijtG5/whsLFUBqr4ejBayFVvJH1FAh+SnatbpbdY=",
+      "bundled": true
+    },
+    {
+      "id": "orm/typeorm",
+      "kind": "blueprint",
+      "name": "TypeORM",
+      "version": "1.0.0",
+      "description": "TypeORM data source with decorator-free entities, migrations and a seed script.",
+      "category": "orm",
+      "tags": [
+        "typeorm",
+        "sql",
+        "orm"
+      ],
+      "provides": [
+        "orm",
+        "orm:typeorm"
+      ],
+      "requires": [
+        "database:sql",
+        "config:env",
+        "language:typescript"
+      ],
+      "conflicts": [
+        "orm"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/orm-typeorm-1.0.0.tgz",
+      "integrity": "sha256-AmUcEVLWJUYxvg2bnaT+6sNBh3giiBzEjt3HLx7xeRA=",
       "bundled": true
     },
     {
@@ -1012,6 +1421,29 @@
       "bundled": true
     },
     {
+      "id": "preset/backend-queue",
+      "kind": "preset",
+      "name": "API with background jobs",
+      "version": "1.0.0",
+      "description": "Express + Redis + a BullMQ worker, with Docker Compose.",
+      "category": "preset",
+      "tags": [
+        "backend",
+        "redis",
+        "queue",
+        "bullmq"
+      ],
+      "provides": [],
+      "requires": [],
+      "conflicts": [],
+      "engines": {},
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/preset-backend-queue-1.0.0.tgz",
+      "integrity": "sha256-K33mhNXGEHVPRX1y3t1I5BjNJtw3+b9IU4oLqhm2QRQ=",
+      "bundled": true
+    },
+    {
       "id": "preset/backend-ts",
       "kind": "preset",
       "name": "TypeScript REST API",
@@ -1032,6 +1464,30 @@
       "deprecated": false,
       "tarball": "bp/preset-backend-ts-1.0.0.tgz",
       "integrity": "sha256-bBMy1GcBmNmj8ZwLZhAHUk8+P/DJJiI5U2k9HQXsgEc=",
+      "bundled": true
+    },
+    {
+      "id": "preset/edge",
+      "kind": "preset",
+      "name": "Cloudflare edge API",
+      "version": "1.0.0",
+      "description": "Hono on Cloudflare Workers with D1 and Drizzle.",
+      "category": "preset",
+      "tags": [
+        "backend",
+        "edge",
+        "cloudflare",
+        "hono",
+        "d1"
+      ],
+      "provides": [],
+      "requires": [],
+      "conflicts": [],
+      "engines": {},
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/preset-edge-1.0.0.tgz",
+      "integrity": "sha256-3BWeLTlJQYopowVSAnQZYIYUXVZpIKF889hYHn9q4AA=",
       "bundled": true
     },
     {
@@ -1077,7 +1533,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/preset-fullstack-angular-1.0.0.tgz",
-      "integrity": "sha256-5q4bf+k6xFdDRt8Yl/4tTK1LnBGQRR0Ov+aIsasWF64=",
+      "integrity": "sha256-FzzkOER/fzK6VweFSxnz4AXwftoyyctfGSlKhKRtn8I=",
       "bundled": true
     },
     {
@@ -1101,7 +1557,116 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/preset-fullstack-react-1.0.0.tgz",
-      "integrity": "sha256-mUPuOo0H3yEJmRzo2vJi0vHt1i8vvQ3W34Jok4J5Io8=",
+      "integrity": "sha256-KhnJ8gsHM2pZSWhdBnXZ95gRQwmpy1ErL2vXul7Tyuc=",
+      "bundled": true
+    },
+    {
+      "id": "queue/bullmq",
+      "kind": "blueprint",
+      "name": "BullMQ jobs",
+      "version": "1.0.0",
+      "description": "BullMQ queue on Redis with a separate worker entry point.",
+      "category": "queue",
+      "tags": [
+        "bullmq",
+        "jobs",
+        "queue",
+        "worker"
+      ],
+      "provides": [
+        "queue",
+        "queue:bullmq"
+      ],
+      "requires": [
+        "cache:redis",
+        "config:env",
+        "language:typescript"
+      ],
+      "conflicts": [
+        "queue"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/queue-bullmq-1.0.0.tgz",
+      "integrity": "sha256-TQABZ8zjGIAoUl2stre/oZy27pCnY2QvNI8JS4daZu0=",
+      "bundled": true
+    },
+    {
+      "id": "runtime/bun",
+      "kind": "blueprint",
+      "name": "Bun runtime",
+      "version": "1.0.0",
+      "description": "Runs the Hono app on Bun, from the TypeScript source.",
+      "category": "runtime",
+      "tags": [
+        "bun",
+        "runtime",
+        "hono"
+      ],
+      "provides": [
+        "server-runtime",
+        "runtime:bun"
+      ],
+      "requires": [
+        "http:hono",
+        "config:env",
+        "language:typescript"
+      ],
+      "conflicts": [
+        "server-runtime",
+        "database:sqlite",
+        "tracing",
+        "error-tracking"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/runtime-bun-1.0.0.tgz",
+      "integrity": "sha256-J0f0h8E9EJ47U3M91Z3l84Adg1oFv2td37WslRvS2y0=",
+      "bundled": true
+    },
+    {
+      "id": "runtime/deno",
+      "kind": "blueprint",
+      "name": "Deno runtime",
+      "version": "1.0.0",
+      "description": "Runs the Hono app on Deno, from the TypeScript source.",
+      "category": "runtime",
+      "tags": [
+        "deno",
+        "runtime",
+        "hono"
+      ],
+      "provides": [
+        "server-runtime",
+        "runtime:deno"
+      ],
+      "requires": [
+        "http:hono",
+        "config:env",
+        "language:typescript"
+      ],
+      "conflicts": [
+        "server-runtime",
+        "database:sqlite",
+        "tracing",
+        "error-tracking"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/runtime-deno-1.0.0.tgz",
+      "integrity": "sha256-+WCfstgJ5r5DvnmAr4w+uxUzS2IJWNCxvx8vtVyDw7A=",
       "bundled": true
     },
     {
@@ -1133,7 +1698,71 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/test-jest-1.0.0.tgz",
-      "integrity": "sha256-027IVqRC2QUFBrxEmAko/0yuAiT12PLLjW5jYTEyFnQ=",
+      "integrity": "sha256-04B+4ByFsuH38rDjaCewG3ypwJmMRm/X7ByPx5wupbU=",
+      "bundled": true
+    },
+    {
+      "id": "test/playwright",
+      "kind": "blueprint",
+      "name": "Playwright",
+      "version": "1.0.0",
+      "description": "End-to-end tests that start the dev server and drive it.",
+      "category": "test",
+      "tags": [
+        "playwright",
+        "e2e",
+        "testing"
+      ],
+      "provides": [
+        "e2e",
+        "e2e:playwright"
+      ],
+      "requires": [
+        "runtime:node",
+        "language:typescript"
+      ],
+      "conflicts": [
+        "e2e"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/test-playwright-1.0.0.tgz",
+      "integrity": "sha256-q5HEe2fahVcu3rabvpLiI7tHvsCQObsXBdogtguqQNg=",
+      "bundled": true
+    },
+    {
+      "id": "test/testcontainers",
+      "kind": "blueprint",
+      "name": "Testcontainers",
+      "version": "1.0.0",
+      "description": "Database integration tests against a throwaway container.",
+      "category": "test",
+      "tags": [
+        "testcontainers",
+        "integration",
+        "testing"
+      ],
+      "provides": [
+        "test:integration"
+      ],
+      "requires": [
+        "database",
+        "test:vitest",
+        "language:typescript"
+      ],
+      "conflicts": [],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.11"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/test-testcontainers-1.0.0.tgz",
+      "integrity": "sha256-Fmdx2MdRXMhZjQzv4iPV/UTytx6N/bTMfLyYqS/mkkk=",
       "bundled": true
     },
     {
@@ -1232,7 +1861,7 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/web-angular-tailwind-1.0.0.tgz",
-      "integrity": "sha256-8kcOJ1ifuLEEJxFOHwXXv73qK3QiuYCP1Je/d6QpI3U=",
+      "integrity": "sha256-6YguWc9bdbOwAdfetMqfKT3ZgZ83BvF06y0yQ+l4GAk=",
       "bundled": true
     },
     {
@@ -1300,7 +1929,75 @@
       "experimental": false,
       "deprecated": false,
       "tarball": "bp/web-react-vite-tailwind-1.0.0.tgz",
-      "integrity": "sha256-VmDeG1r6DEIkUIPpvAsEzQ7qhAIOnD5BitQ2A/7nE7w=",
+      "integrity": "sha256-lxH6garhUooCG7HY96OP4HVnQo5c20nVwHD7Ye2GhcY=",
+      "bundled": true
+    },
+    {
+      "id": "web/svelte-vite-tailwind",
+      "kind": "blueprint",
+      "name": "Svelte + Vite + Tailwind",
+      "version": "1.0.0",
+      "description": "Svelte 5 on Vite with the Tailwind v4 plugin, strict TypeScript and Vitest.",
+      "category": "frontend",
+      "tags": [
+        "svelte",
+        "vite",
+        "tailwind",
+        "frontend",
+        "spa"
+      ],
+      "provides": [
+        "ui",
+        "ui:svelte"
+      ],
+      "requires": [
+        "language:typescript"
+      ],
+      "conflicts": [
+        "ui"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.19"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/web-svelte-vite-tailwind-1.0.0.tgz",
+      "integrity": "sha256-DDqhIra5hJDyu7N1yv8ztk6fcV2zua+0kVWEQolBBBw=",
+      "bundled": true
+    },
+    {
+      "id": "web/vue-vite-tailwind",
+      "kind": "blueprint",
+      "name": "Vue + Vite + Tailwind",
+      "version": "1.0.0",
+      "description": "Vue 3 on Vite with the Tailwind v4 plugin, strict TypeScript and Vitest.",
+      "category": "frontend",
+      "tags": [
+        "vue",
+        "vite",
+        "tailwind",
+        "frontend",
+        "spa"
+      ],
+      "provides": [
+        "ui",
+        "ui:vue"
+      ],
+      "requires": [
+        "language:typescript"
+      ],
+      "conflicts": [
+        "ui"
+      ],
+      "engines": {
+        "atarashi": ">=1.0.0-0 <2.0.0",
+        "node": ">=20.19"
+      },
+      "experimental": false,
+      "deprecated": false,
+      "tarball": "bp/web-vue-vite-tailwind-1.0.0.tgz",
+      "integrity": "sha256-360pkTSGYhygWCxzT/rhN+kVi88lplWM68OWI7t9pkM=",
       "bundled": true
     }
   ],
@@ -1308,15 +2005,28 @@
     "version": "1.0.0",
     "updatedAt": "2026-09-08T00:00:00.000Z",
     "packages": {
+      "@asteasolutions/zod-to-openapi": "^7.3.4",
       "@biomejs/biome": "^2.3.14",
+      "@cloudflare/workers-types": "^5.20261227.1",
       "@eslint/js": "^9.37.0",
       "@fastify/cors": "^11.1.0",
       "@fastify/helmet": "^13.0.2",
       "@fastify/rate-limit": "^10.3.0",
       "@hono/node-server": "^1.19.5",
+      "@opentelemetry/auto-instrumentations-node": "^0.56.1",
+      "@opentelemetry/exporter-trace-otlp-http": "^0.57.2",
+      "@opentelemetry/instrumentation": "^0.57.2",
+      "@opentelemetry/sdk-node": "^0.57.2",
+      "@playwright/test": "^1.66.1",
       "@prisma/client": "^6.16.2",
+      "@sentry/node": "^10.78.3",
+      "@sveltejs/vite-plugin-svelte": "^6.2.1",
+      "@testcontainers/mongodb": "^10.28.0",
+      "@testcontainers/mysql": "^10.28.0",
+      "@testcontainers/postgresql": "^10.28.0",
       "@types/bcryptjs": "^3.0.0",
       "@types/better-sqlite3": "^7.6.13",
+      "@types/bun": "^1.3.0",
       "@types/cookie-parser": "^1.4.9",
       "@types/cors": "^2.8.19",
       "@types/express": "^4.17.23",
@@ -1328,9 +2038,13 @@
       "@types/supertest": "^6.0.3",
       "@typescript-eslint/eslint-plugin": "^8.45.0",
       "@typescript-eslint/parser": "^8.45.0",
+      "@vitejs/plugin-vue": "^6.0.1",
       "@vitest/coverage-v8": "^3.2.4",
       "bcryptjs": "^3.0.2",
+      "better-auth": "^1.7.32",
       "better-sqlite3": "^13.0.3",
+      "bullmq": "^5.81.6",
+      "connect-redis": "^7.1.1",
       "cookie-parser": "^1.4.7",
       "cors": "^2.8.5",
       "dotenv": "^17.4.2",
@@ -1342,12 +2056,15 @@
       "express-rate-limit": "^7.5.1",
       "express-session": "^1.18.2",
       "fastify": "^5.6.1",
+      "globals": "^16.4.0",
       "helmet": "^8.1.0",
       "hono": "^4.9.10",
       "hono-rate-limiter": "^0.4.2",
       "husky": "^9.1.7",
+      "ioredis": "^5.11.1",
       "jest": "^30.2.0",
       "jsonwebtoken": "^9.0.2",
+      "kysely": "^0.28.21",
       "lint-staged": "^16.2.7",
       "mongodb": "^6.20.0",
       "mongoose": "^8.19.0",
@@ -1359,14 +2076,22 @@
       "pino-pretty": "^13.1.2",
       "prettier": "^3.6.2",
       "prisma": "^6.16.2",
+      "reflect-metadata": "^0.2.2",
       "supertest": "^7.1.4",
+      "svelte": "^5.39.0",
+      "svelte-check": "^4.3.3",
+      "testcontainers": "^10.28.0",
       "ts-jest": "^29.4.5",
       "tsx": "^4.20.6",
+      "typeorm": "^0.3.31",
       "typescript": "^5.9.3",
       "typescript-eslint": "^8.45.0",
       "vitest": "^3.2.4",
+      "vue": "^3.5.22",
+      "vue-tsc": "^3.1.0",
+      "wrangler": "^4.177.0",
       "zod": "^3.25.76"
     }
   },
-  "integrity": "sha256-oA7Me5SV4ACKYDVaMSsQ9XAIyk8juIPRA7P0mItfCGk="
+  "integrity": "sha256-kVbhxbL0hEDQL/KY7yagKQPeAdxvqdd8AZ0/JxAvmZ4="
 }
